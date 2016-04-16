@@ -59,8 +59,8 @@ I simplfied interestingness test script a litte;
     
     exit 0;
 
-It turned out that creduce itself copies the modified file from temporary dir to the original dir. My problem was calling creduce from /Users/ugurmeryem/coreutils-8.25
-while the file to-be-reduced was in /Users/ugurmeryem/coreutils-8.25/src
+It turned out that creduce itself copies the modified file from temporary dir to the original dir. My problem was calling creduce from /Users/username/coreutils-8.25
+while the file to-be-reduced was in /Users/username/coreutils-8.25/src
 it just does not work! I think it is a bug in creduce.
 
 Anyways for the sake of experiments, I will call creduce from where the file to-be-reduced is.
