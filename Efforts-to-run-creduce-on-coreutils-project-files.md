@@ -33,3 +33,34 @@ In our interestingness script we call the normal `make` routine of the project t
 It does not work however! With the current approach, we end up with having an empty file; somehow creduce gets `0` returns by our interestingness script. When I run the script manually I get `1`! Because, the `make` does not accept empty `yes.c` file for compilation and produce an error.
 
 So This problem is not specific to coreutils project or `yes.c` file. Maybe we should modify creduce to make it work on the original directory instead of copying the file to a temporary directory. Or any other suggestions?
+
+***Update***
+
+I simplfied interestingness test script a litte;
+
+    cd /Users/ugurmeryem/coreutils-8.25;
+    var=$(rm src/yes.o 2>&1 | cat);
+    var=$(scan-build make 2>&1 | cat);
+    
+    if [[ "$var" == *"Error"* ]]; then
+    #does not compile
+       exit 1;
+    fi
+    
+    if [[ "$var" != *": warning: Division by zero"* ]]; then
+    #warning goes away
+       exit 1;
+    fi
+    
+    if [[ "$var" != *"size_t lines = BUFSIZ "* ]]; then
+    #warning goes away
+        exit 1;
+    fi
+    
+    exit 0;
+
+It turned out that creduce itself copies the modified file from temporary dir to the original dir. My problem was calling creduce from /Users/ugurmeryem/coreutils-8.25
+while the file to-be-reduced was in /Users/ugurmeryem/coreutils-8.25/src
+it just does not work! I think it is a bug in creduce.
+
+Anyways for the sake of experiments, I will call creduce from where the file to-be-reduced is.
