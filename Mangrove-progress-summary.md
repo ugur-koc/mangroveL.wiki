@@ -1,13 +1,13 @@
 ## Failed Trials
 
-- In Frama-c, the program slicing plug-in uses the result of value analysis plug-in. Value analysis plug-in over-approximates the set of possible values for each variable. Therefore, program slicing plug-in performed simplifications on the code itself; so the control flow graph changes.
+- In [Frama-c](http://frama-c.com/), the program slicing plug-in uses the result of value analysis plug-in. Value analysis plug-in over-approximates the set of possible values for each variable. Therefore, program slicing plug-in performed simplifications on the code itself; so the control flow graph changes.
 
-- Hierarchical delta debugging tool implemented by Ghassan Misherghi and Zhendong Su is outdated. highly coupled with unsupported versions of other tools.
+- Hierarchical delta debugging tool implemented by [Ghassan Misherghi and Zhendong Su](http://web.cs.ucdavis.edu/~su/publications/icse06-hdd.pdf) is outdated. Highly coupled with unsupported versions of other tools.
 
 - Implementing HDD using Clang ASTs. With Omit, we tried to implement HDD algorithm to work on AST representation of c code. I explored llvm, clang, and libtooling frameworks for this purpose. Then, we discovered creduce code reduction tool (see creduce paper), so stopped implementing a new tool.
 
-## Creduce Tranformations
-creduce does not directly implement delta debugging (nor HDD) algorithm. it has ~150 transformations. Each transformation takes the source code and performs a transformation which presumably reduce code. Calling creduce with all transformations enabled (the default case) always leads to false positive to true positive conversion. creduce becomes very aggressive with all transformations. The resulting code is usually a small code snipped with a true positive.
+## Creduce Transformations
+[Creduce](https://embed.cs.utah.edu/creduce/) does not directly implement delta debugging (nor HDD) algorithm. it has ~150 transformations. Each transformation takes the source code and performs a transformation which presumably reduce code. Calling creduce with all transformations enabled (the default case) always leads to false positive to true positive conversion. creduce becomes very aggressive with all transformations. The resulting code is usually a small code snipped with a true positive.
 
 We then explored what each transformation does. 65 of transformations are implemented using clang ASTs. In the source directory of creduce, there is clang_delta directory. Under clang_delta directory `./clang_delta --transformations` command will show all description for these 65 clang transformations. For the remaining ~85 transformations, we run experiments to explore their effects. Here are some examples:
 - The transformation `pass_lines x` is the traditional delta debugging where `x` being the level to be passed to topformflat [CITE] 
@@ -30,4 +30,6 @@ The `run_scan-build_forJuliet.pl` script runs scan-build for entire Juliet test 
 
 From all reduced snippets, we randomly selected 181 to manually label a true or false positive. 34 of the warnings were true positive, 135 were false positive, and we could not have a decision falseness about of the warning in 12 cases.
 We observed that for these 181 there was no FP to TP conversion. You can see the snippets and original test cases under `labeled-orig` and `labeled-reduced` directories (which are under `additional` directory).
+
+### Tranformation categorization Experiments
 
