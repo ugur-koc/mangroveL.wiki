@@ -1,7 +1,4 @@
-# Progress Report
-
 ## Failed Trials
-
 Hierarchical delta debugging tool implemented by Ghassan Misherghi and Zhendong Su is outdated. highly coupled with unsupported versions of other tools.
 
 In Frama-c, the program slicing plug-in uses the result of value analysis plug-in. Value analysis plug-in over-approximates the set of possible values for each variable. Therefore, program slicing plug-in performed simplifications on the code itself; so the control flow graph changes.
