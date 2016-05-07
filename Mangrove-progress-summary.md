@@ -10,7 +10,7 @@ creduce does not directly implement HDD algorithm. it has ~150 transformations. 
 
 Creduce. Calling creduce with all transformations enabled (the default case) always leads to false positive to true positive conversion. creduce becomes very aggressive with all transformations. The resulting code is usually a small code snipped with a true positive.
 
-We then explored what each transformation does. 65 of transformations are implemented using clang ASTs. In the source directory of creduce, there is clang_delta directory. Under clang_delta directory "./clang_delta --transformations" command will show all description for these 65 clang transformations.
+We then explored what each transformation does. 65 of transformations are implemented using clang ASTs. In the source directory of creduce, there is clang_delta directory. Under clang_delta directory `./clang_delta --transformations` command will show all description for these 65 clang transformations.
 
 For the remaining ~85 transformations, we run experiments to explore their effects. The transformation 'pass_lines x' is the traditional delta debugging where 'x' being the level to be passed to topformflat [CITE]. The transformation 'pass_command 0' removes all command where '0' being redundant. Likewise, the transformation 'pass_blank 0' removes blank lines.
 
