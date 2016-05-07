@@ -7,9 +7,7 @@
 - Implementing HDD using Clang ASTs. With Omit, we tried to implement HDD algorithm to work on AST representation of c code. I explored llvm, clang, and libtooling frameworks for this purpose. Then, we discovered creduce code reduction tool (see creduce paper), so stopped implementing a new tool.
 
 ## Creduce Experiments
-creduce does not directly implement HDD algorithm. it has ~150 transformations. Each transformation takes the source code and performs a transformation which presumably reduce code.
-
-Creduce. Calling creduce with all transformations enabled (the default case) always leads to false positive to true positive conversion. creduce becomes very aggressive with all transformations. The resulting code is usually a small code snipped with a true positive.
+creduce does not directly implement delta debugging (nor HDD) algorithm. it has ~150 transformations. Each transformation takes the source code and performs a transformation which presumably reduce code. Calling creduce with all transformations enabled (the default case) always leads to false positive to true positive conversion. creduce becomes very aggressive with all transformations. The resulting code is usually a small code snipped with a true positive.
 
 We then explored what each transformation does. 65 of transformations are implemented using clang ASTs. In the source directory of creduce, there is clang_delta directory. Under clang_delta directory `./clang_delta --transformations` command will show all description for these 65 clang transformations.
 
