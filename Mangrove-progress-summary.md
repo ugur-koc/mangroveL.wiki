@@ -36,12 +36,6 @@ We observed that for these 181, there was no FP -> TP conversion. You can see th
 After Juliet experiments, we run the same set of safe transformations for real world programs. Following table presents we results of this experiment.
 
 <table>
-<colgroup>
-    <col span="3" style="background-color:white">
-    <col span="3" style="background-color:gray">
-    <col span="3" style="background-color:white">
-    <col span="3" style="background-color:gray">
-</colgroup>
 <tr><td colspan="3"></td><td colspan="3"><b>safeOnes</td><td colspan="3"><b>+ rm-tok-pattern-4</td><td colspan="3"><b>+ rm lines after warning</td><td colspan="3"><b>+ clex 3-16</td></tr>
 <tr><td><b>program</td><td><b>package</td><td><b>LoC</td><td><b>red LoC</td><td><b>% red</td><td><b>still fp</td><td><b>red LoC</td><td><b>% red</td><td><b>still fp</td><td><b>red LoC</td><td><b>% red</td><td><b>still fp</td><td><b>red LoC</td><td><b>% red</td><td><b>still fp</td></tr>
 <tr><td>yes</td><td>coreutils</td><td>96</td><td>94</td><td>2</td><td>ok</td><td>70</td><td>27</td><td>ok</td><td>67</td><td>30</td><td>ok</td><td>63</td><td>34</td><td>ok</td></tr>
