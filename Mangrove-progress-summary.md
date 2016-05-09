@@ -1,5 +1,4 @@
 ## Failed Trials
-
 - In [Frama-c](http://frama-c.com/), the program slicing plug-in uses the result of value analysis plug-in. Value analysis plug-in over-approximates the set of possible values for each variable. Therefore, program slicing plug-in performed simplifications on the code itself; so the control flow graph changes.
 
 - Hierarchical delta debugging tool implemented by [Ghassan Misherghi and Zhendong Su](http://web.cs.ucdavis.edu/~su/publications/icse06-hdd.pdf) is outdated. Highly coupled with unsupported versions of other tools.
@@ -33,7 +32,7 @@ We observed that for these 181, there was no FP -> TP conversion. You can see th
 
 ### Tranformation categorization Experiments
 
-After Juliet experiments, we run the same set of safe transformations for real world programs. Following table presents we results of this experiment.
+After Juliet experiments, we run the same set of safe transformations for real world programs. Columns 4-6 of the following table presents we results of this experiment. For program `yes`, we had only 2% reduction. For `oggenc` on the other hand, we had 97% reduction. 
 
 <table>
 <tr><td colspan="3"></td><td colspan="3"><b>safeOnes</td><td colspan="3"><b>+ rm-tok-pattern-4</td><td colspan="3"><b>+ rm lines after warning</td><td colspan="3"><b>+ clex 3-16</td></tr>
