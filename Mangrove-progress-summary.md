@@ -32,7 +32,19 @@ We observed that for these 181, there was no FP -> TP conversion. You can see th
 
 ### Tranformation categorization Experiments
 
-After Juliet experiments, we run the same set of safe transformations for real world programs. Columns 4-6 of the following table presents we results of this experiment. For program `yes`, we had only 2% reduction. For `oggenc` on the other hand, we had 97% reduction. 
+#### Running safeOnes for real programs
+
+After Juliet experiments, we run the same set of safe transformations for real world programs. Columns 4-6 of the following table presents we results of this experiment. For program `yes`, we had only 2% reduction. For `oggenc` on the other hand, we had 97% reduction.
+
+In two cases, `ls` from coreutils and `dnamove` from phylib, however, the warning converted to a true positive. In both programs, there are global variables initialized in some other functions and used in the function of the warning. There is no direct relation in between the function that initializes the global variable and the function that uses the global variable and hosts the fp warning. Therefore, `creduce` removes the initialization function and the warning becomes a true positive as a result.
+
+#### Running safeOnes + rm-tok-pattern-4
+
+In addition to the safeOnes we included the transformation `rm-tok-pattern-4` from `pass_clex`. Columns 10-12 of the following table presents we results of this experiment (with header + rm-tok-pattern-4). In 6 out of seven cases, fp warning converted to a true warning.
+
+#### Running safeOnes + removing the lines after the line of warning
+
+In this experiment, we removed lines after the line of warning in the function. Columns 10-12 of the following table presents we results of this experiment (with header + rm lines after warning). 
 
 <table>
 <tr><td colspan="3"></td><td colspan="3"><b>safeOnes</td><td colspan="3"><b>+ rm-tok-pattern-4</td><td colspan="3"><b>+ rm lines after warning</td><td colspan="3"><b>+ clex 3-16</td></tr>
