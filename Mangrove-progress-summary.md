@@ -17,7 +17,7 @@ There are 17 transformations from clex package. A transformation `pass_clex name
 
 Then we categorized all transformations into three categories; safeOnes, ineffectiveOnes, and dangerousOnes. safeOnes usually perform changes which safe for our purposes. Although, some of them are not  100% safe. inffectiveOnes usually don't perform useful changes and they don't necessarily reduce the code. Some of them are for only c++ code. dangerousOnes perform changes which are not safe. The changes that they do often convert the warning from a false positive to true positive.
 
-## Experimental
+## Experiments
 
 ### Running safe transformations on Juliet Test Cases
 We run creduce safe transformations for about 5000 Juliet test cases. For that experiments, we used the machine `ukoc.cs.umd.edu`. In this repository, there are two scripts used in that experiments.
