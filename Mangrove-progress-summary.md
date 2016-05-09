@@ -17,7 +17,7 @@ There are 17 transformations from clex package. A transformation `pass_clex name
 
 Then we categorized all transformations into three categories; safeOnes, ineffectiveOnes, and dangerousOnes. safeOnes usually perform changes which safe for our purposes. Although, some of them are not  100% safe. inffectiveOnes usually don't perform useful changes and they don't necessarily reduce the code. Some of them are for only c++ code. dangerousOnes perform changes which are not safe. The changes that they do often convert the warning from a false positive to true positive.
 
-## Experimental Results
+## Experimental
 
 ### Running safe transformations on Juliet Test Cases
 We run creduce safe transformations for about 5000 Juliet test cases. For that experiments, we used the machine `ukoc.cs.umd.edu`. In this repository, there are two scripts used in that experiments.
@@ -40,14 +40,22 @@ In two cases, `ls` from coreutils and `dnamove` from phylib, however, the warnin
 
 #### Running safeOnes + rm-tok-pattern-4
 
-In addition to the safeOnes we included the transformation `rm-tok-pattern-4` from `pass_clex`. Columns 10-12 of the following table presents we results of this experiment (with header + rm-tok-pattern-4). In 6 out of seven cases, fp warning converted to a true warning.
+In addition to the safeOnes we included the transformation `rm-tok-pattern-4` from `pass_clex`. Columns 7-9 of the following table presents we results of this experiment (with header + rm-tok-pattern-4). In six out of seven cases, fp warning converted to a true warning. So the included `rm-tok-pattern-4` into set of dangerousOnes.
 
 #### Running safeOnes + removing the lines after the line of warning
 
-In this experiment, we removed lines after the line of warning in the function. Columns 10-12 of the following table presents we results of this experiment (with header + rm lines after warning). 
+In this experiment, we removed lines after the line of warning in the function and then running creduce with safeOnes again. By doing so, we aim to remove the functions which relate to ,i.e. called by, the function after the occurrence of the warning. Columns 10-12 of the following table presents we results of this experiment (with header + rm lines after warning). For the programs and the warning studied in this experiment, we could only get 6% additional reduction compared to running safeOnes alone. 
+
+This approach is very safe in most cases. Removing the lines after the warning should not affect the legitimacy of the warning. However, in one case -labeled as NOK- the warning was issued for an expression in if condition and when we remove the code that comes after/inside that if condition warning goes away. This is likely to happen whenever we work on a warning which issued for an expression in if condition. Removing a single statement after/inside the if block should resolve the issue.
+
+#### Running safeOnes + pass_clex rm-token-3 to 16
+
+Individual evaluation of pass_clex transformations on `yes` program revealed that `rm-token-1` and `rm-token-2` are dangerous. `rm-token-3` to `rm-token-16` all turned out to be safe (for `yes`). In particular, `rm-token-3` to `rm-token-9` perform similar changes and `rm-token-10` to `rm-token-16` likewise. 
+
+Then we ran experiments with safeOnes + `rm-token-3` to `rm-token-16`. Columns 13-16 of the following table presents we results of this experiment (with header + rm-token 3-16). For `yes` and `who` we preserved the falseness. But warning converted to a true positive for the remaining programs.
 
 <table>
-<tr><td colspan="3"></td><td colspan="3"><b>safeOnes</td><td colspan="3"><b>+ rm-tok-pattern-4</td><td colspan="3"><b>+ rm lines after warning</td><td colspan="3"><b>+ clex 3-16</td></tr>
+<tr><td colspan="3"></td><td colspan="3"><b>safeOnes</td><td colspan="3"><b>+ rm-tok-pattern-4</td><td colspan="3"><b>+ rm lines after warning</td><td colspan="3"><b>+ rm-token 3-16</td></tr>
 <tr><td><b>program</td><td><b>package</td><td><b>LoC</td><td><b>red LoC</td><td><b>% red</td><td><b>still fp</td><td><b>red LoC</td><td><b>% red</td><td><b>still fp</td><td><b>red LoC</td><td><b>% red</td><td><b>still fp</td><td><b>red LoC</td><td><b>% red</td><td><b>still fp</td></tr>
 <tr><td>yes</td><td>coreutils</td><td>96</td><td>94</td><td>2</td><td>ok</td><td>70</td><td>27</td><td>ok</td><td>67</td><td>30</td><td>ok</td><td>63</td><td>34</td><td>ok</td></tr>
 <tr><td>who</td><td>coreutils</td><td>617</td><td>415</td><td>27</td><td>ok</td><td>24</td><td>96</td><td>nok</td><td>436</td><td>29</td><td>NOK</td><td>13</td><td>98</td><td>ok</td></tr>
@@ -58,3 +66,15 @@ In this experiment, we removed lines after the line of warning in the function. 
 <tr><td>oggenc</td><td>-</td><td>48322</td><td>1342</td><td>97</td><td>ok</td><td>98</td><td>99.8</td><td>nok</td><td>1235</td><td>97.4</td><td>ok</td><td>28</td><td>99.9</td><td>nok</td></tr>
 <tr><td>Average</td><td></td><td></td><td></td><td>65</td><td></td><td></td><td>88</td><td></td><td></td><td>71</td><td></td><td></td><td>89</td><td></td></tr>
 </table>
+
+## Lessons & Observations
+
+TODO
+
+## List of possible actions to take in the near future
+
+- extend set of programs and increase number of warning in the expriment.
+- run safeOnes + pass_clex rm-token-x for x=3,...,16.
+- implement new transformations for creduce.
+- write more intelligent interestingness script using the program slice obtained with frama-c.
+- include new SCA tools into the experiments.
