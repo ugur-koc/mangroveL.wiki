@@ -35,14 +35,21 @@ We observed that for these 181, there was no FP -> TP conversion. You can see th
 
 After Juliet experiments, we run the same set of safe transformations for real world programs. Following table presents we results of this experiment.
 
-|  Col-# -> |   | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **program**	|	**LoC**	|	**r-LoC**	|	**% red**	|	**prsrv**	|	**r-LoC**	|	**% red**	|	**prsrv**	|	**r-LoC**	|	**% red**	|	**prsrv**	|	**r-LoC**	|	**% red**	|	**prsrv** | 
-| **yes**		|	96	|	94	|	2	|	ok	|	70	|	27	|	ok	|	67	|	30	|	ok	|	63	|	34	|	ok |
-| **who**		|	617	|	415	|	27	|	ok	|	24	|	96	|	nok	|	436	|	29	|	NOK	|	13	|	98	|	ok | 
-| **ls**		|	3560	|	419	|	88	|	nok	|	33	|	99	|	nok	|	386	|	89	|	nok	|	30	|	92	|	nok |
-| **dnamove**	|	1939	|	84	|	96	|	nok	|	16	|	99	|	nok	|	65	|	96	|	nok	|	9	|	99.5	|	nok |
-| **seq.c**		|	3567	|	44	|	99	|	ok	|	12	|	99.6	|	nok	|	41	|	99	|	ok	|	9	|	99.7	|	nok |
-| **bzip2**		|	5094	|	2230	|	56	|	ok	|	43	|	99.1	|	nok	|	2177	|	57.2	|	ok	|	12	|	99.7	|	nok |
-| **oggenc**	|	48322	|	1342	|	97	|	ok	|	98	|	99.8	|	nok	|	1235	|	97.4	|	ok	|	28	|	99.9	|	nok |
-| **Average**	|		|		|	65	|		|		|	88	|		|		|	71	|		|		|	89	|	
+<table>
+<colgroup>
+    <col span="3" style="background-color:white">
+    <col span="3" style="background-color:gray">
+    <col span="3" style="background-color:white">
+    <col span="3" style="background-color:gray">
+</colgroup>
+<tr><td colspan="3"></td><td colspan="3"><b>safeOnes</td><td colspan="3"><b>+ rm-tok-pattern-4</td><td colspan="3"><b>+ rm lines after warning</td><td colspan="3"><b>+ clex 3-16</td></tr>
+<tr><td><b>program</td><td><b>package</td><td><b>LoC</td><td><b>red LoC</td><td><b>% red</td><td><b>still fp</td><td><b>red LoC</td><td><b>% red</td><td><b>still fp</td><td><b>red LoC</td><td><b>% red</td><td><b>still fp</td><td><b>red LoC</td><td><b>% red</td><td><b>still fp</td></tr>
+<tr><td>yes</td><td>coreutils</td><td>96</td><td>94</td><td>2</td><td>ok</td><td>70</td><td>27</td><td>ok</td><td>67</td><td>30</td><td>ok</td><td>63</td><td>34</td><td>ok</td></tr>
+<tr><td>who</td><td>coreutils</td><td>617</td><td>415</td><td>27</td><td>ok</td><td>24</td><td>96</td><td>nok</td><td>436</td><td>29</td><td>NOK</td><td>13</td><td>98</td><td>ok</td></tr>
+<tr><td>ls</td><td>coreutils</td><td>3560</td><td>419</td><td>88</td><td>nok</td><td>33</td><td>99</td><td>nok</td><td>386</td><td>89</td><td>nok</td><td>30</td><td>92</td><td>nok</td></tr>
+<tr><td>dnamove</td><td>phylib</td><td>1939</td><td>84</td><td>96</td><td>nok</td><td>16</td><td>99</td><td>nok</td><td>65</td><td>96</td><td>nok</td><td>9</td><td>99.5</td><td>nok</td></tr>
+<tr><td>seq</td><td>phylib</td><td>3567</td><td>44</td><td>99</td><td>ok</td><td>12</td><td>99.6</td><td>nok</td><td>41</td><td>99</td><td>ok</td><td>9</td><td>99.7</td><td>nok</td></tr>
+<tr><td>bzip2</td><td>-</td><td>5094</td><td>2230</td><td>56</td><td>ok</td><td>43</td><td>99.1</td><td>nok</td><td>2177</td><td>57.2</td><td>ok</td><td>12</td><td>99.7</td><td>nok</td></tr>
+<tr><td>oggenc</td><td>-</td><td>48322</td><td>1342</td><td>97</td><td>ok</td><td>98</td><td>99.8</td><td>nok</td><td>1235</td><td>97.4</td><td>ok</td><td>28</td><td>99.9</td><td>nok</td></tr>
+<tr><td>Average</td><td></td><td></td><td></td><td>65</td><td></td><td></td><td>88</td><td></td><td></td><td>71</td><td></td><td></td><td>89</td><td></td></tr>
+</table>
